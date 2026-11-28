@@ -1,47 +1,52 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Лужники — тест</title>
+<title>Лужники · Умное кольцо СБЕР</title>
 <style>
 :root{--bg:#0b0c0b;--fg:#eef0ea;--mut:#8b9286;--ac:#B2FF66;--line:#2e332c}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 -apple-system,system-ui,sans-serif}
-main{max-width:1400px;margin:0 auto;padding:24px 16px 40px}
-h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 22px}
-section{margin:0 0 34px}
-h2{font-size:17px;margin:0 0 8px}h2 small{color:var(--mut);font-weight:400;font-size:13px;margin-left:6px}
+main{max-width:1400px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:24px;margin:0 0 26px;font-weight:600}
+section{margin:0 0 38px}
+h2{font-size:17px;margin:0 0 8px;font-weight:600}
 .stage{overflow-x:auto;background:#000;border-radius:8px}
 video{display:block;width:100%;min-width:900px}
+.maket video{min-width:0}
+.par{color:var(--mut);font-size:13px;margin:8px 0 0}
 .tl{display:flex;align-items:center;gap:10px;margin:10px 0 6px}
 .tl input[type=range]{flex:1;accent-color:var(--ac);height:22px}
-.t{color:var(--mut);font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap;min-width:150px;text-align:right}
+.t{color:var(--mut);font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap;min-width:110px;text-align:right}
 .ctl{display:flex;flex-wrap:wrap;gap:6px}
 .ctl button{background:#1c1f1b;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
 .ctl button[aria-pressed=true]{border-color:var(--ac);color:var(--ac)}
-.meta{color:var(--mut);font-size:13px;margin:8px 0 0}
 </style></head><body><main>
-<h1>Крыша «Лужники» — тест</h1>
-<p class="sub">Только для Гео. 2416×162 · 25 к/с · 20 с · без звука · закольцовано. Перемотка — ползунок или кнопки; клавиши для ролика на экране: пробел — пауза, ←/→ — кадр, Shift+←/→ — секунда.</p>
+<h1>Лужники · Умное кольцо СБЕР</h1>
 
-<section><h2>Вариант 1 — чёрный фон <small>версия 14.1 · белый + зелёный</small></h2>
-<div class="stage"><video src="v/krysha_v14_1_chern.mp4?v=14_1" playsinline muted loop autoplay preload="auto"></video></div></section>
+<section><h2>Чёрный</h2>
+<div class="stage"><video src="v/krysha_chern.mp4?v=14_2" playsinline muted loop autoplay preload="auto"></video></div>
+<p class="par">2416×162 · 25 fps · 20 с · бесшовная петля · без звука</p></section>
 
-<section><h2>Вариант 2 — белый фон <small>версия 14.1 · чёрный + зелёный</small></h2>
-<div class="stage"><video src="v/krysha_v14_1_belyy.mp4?v=14_1" playsinline muted loop autoplay preload="auto"></video></div></section>
+<section><h2>Белый</h2>
+<div class="stage"><video src="v/krysha_belyy.mp4?v=14_2" playsinline muted loop autoplay preload="auto"></video></div>
+<p class="par">2416×162 · 25 fps · 20 с · бесшовная петля · без звука</p></section>
 
-<section><h2>Вариант 3 — зелёный фон <small>версия 14.1 · белый + тёмно-зелёный</small></h2>
-<div class="stage"><video src="v/krysha_v14_1_zel.mp4?v=14_1" playsinline muted loop autoplay preload="auto"></video></div></section>
-<section><h2>Макет на крыше Лужников — белый вариант <small>версия 14.1 · вид с улицы и сверху</small></h2>
-<div class="stage"><video src="v/maket_v14_1_belyy.mp4?v=14_1" playsinline muted loop autoplay preload="auto" style="min-width:0"></video></div></section>
+<section><h2>Зелёный</h2>
+<div class="stage"><video src="v/krysha_zel.mp4?v=14_2" playsinline muted loop autoplay preload="auto"></video></div>
+<p class="par">2416×162 · 25 fps · 20 с · бесшовная петля · без звука</p></section>
+
+<section class="maket"><h2>Макет на здании · белый</h2>
+<div class="stage"><video src="v/maket_belyy.mp4?v=14_2" playsinline muted loop autoplay preload="auto"></video></div>
+<p class="par">2416×162 · 25 fps · 20 с · бесшовная петля · без звука</p></section>
 </main>
 <script>
 const FPS=25,F=1/FPS;
 document.querySelectorAll('section').forEach(sec=>{
-  const v=sec.querySelector('video');
+  const v=sec.querySelector('video'),par=sec.querySelector('.par');
   const tl=document.createElement('div');tl.className='tl';
   const r=document.createElement('input');r.type='range';r.min=0;r.max=499;r.step=1;r.value=0;r.setAttribute('aria-label','Таймлайн');
   const tm=document.createElement('span');tm.className='t';tl.append(r,tm);
-  const ctl=document.createElement('div');ctl.className='ctl';sec.append(tl,ctl);
+  const ctl=document.createElement('div');ctl.className='ctl';par.before(tl,ctl);
   const go=s=>{v.pause();v.currentTime=Math.min(Math.max(0,s),v.duration-0.001)};
   const b=(t,f)=>{const e=document.createElement('button');e.textContent=t;e.onclick=f;ctl.appendChild(e);return e};
   b('⏯ Пауза',()=>v.paused?v.play():v.pause());
@@ -52,7 +57,7 @@ document.querySelectorAll('section').forEach(sec=>{
   let drag=false;
   r.addEventListener('input',()=>{drag=true;go(r.value/FPS+0.001)});
   r.addEventListener('change',()=>{drag=false});
-  const upd=()=>{const f=Math.round(v.currentTime*FPS)%500;if(!drag)r.value=f;tm.textContent=v.currentTime.toFixed(2)+' с · кадр '+f+' / 500';};
+  const upd=()=>{const f=Math.round(v.currentTime*FPS)%500;if(!drag)r.value=f;tm.textContent=v.currentTime.toFixed(2)+' с';};
   v.addEventListener('timeupdate',upd);v.addEventListener('seeked',upd);
   (function loop(){if(!v.paused)upd();requestAnimationFrame(loop)})();
   v.addEventListener('click',()=>v.paused?v.play():v.pause());
