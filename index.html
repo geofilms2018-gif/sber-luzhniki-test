@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Лужники — тест</title>
+<style>
+:root{--bg:#0b0c0b;--fg:#eef0ea;--mut:#8b9286;--ac:#B2FF66}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 -apple-system,system-ui,sans-serif}
+main{max-width:1400px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 18px}
+.stage{overflow-x:auto;background:#000;border-radius:8px}
+video{display:block;width:100%;min-width:900px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.ctl button{background:#1c1f1b;color:var(--fg);border:1px solid #2e332c;border-radius:6px;padding:6px 10px;cursor:pointer}
+.ctl button[aria-pressed=true]{border-color:var(--ac);color:var(--ac)}
+.t{margin-left:auto;color:var(--mut);font-variant-numeric:tabular-nums;align-self:center}
+.meta{color:var(--mut);font-size:13px}
+img{display:block;max-width:100%;border-radius:8px;margin-top:6px}
+</style></head><body><main>
+<h1>Крыша «Лужники» — ТЕСТ, версия 12.1</h1>
+<p class="sub">Только для Гео. 2416×162 · 25 к/с · 20 с · без звука · закольцовано.</p>
+<div class="stage"><video id="v" src="v/krysha.mp4?v=12_1" playsinline muted loop autoplay preload="auto"></video></div>
+<div class="ctl" id="ctl"></div>
+<p class="meta">По плану Лео и ТТ: шум 1 с → точки собираются в графики сна (Figma Life Balance: неделя «7ч 12м», месяц, ночь «6ч 30м», пульс, дыхание, сутки «93%») → графики рассыпаются в шум → все точки стягиваются в кольца, из точек проявляется 3D-модель кольца → удар, из кольца искрами выходит «УМНОЕ КОЛЬЦО СБЕР» (~8 с) → шум. Фон зелёный, графики и цифры белые. Лента справа налево, 1 оборот за 20 с, края и стык конца с началом без шва. Клавиши: пробел — пауза, ←/→ — секунда, «,» и «.» — 5 кадров.</p>
+<p class="meta" style="margin-top:16px">Эскиз Лео:</p>
+<img src="f/eskiz_leo.jpg" alt="Эскиз Лео">
+</main>
+<script>
+const v=document.getElementById('v'),ctl=document.getElementById('ctl'),F=1/25;
+const b=(t,f)=>{const e=document.createElement('button');e.textContent=t;e.onclick=f;ctl.appendChild(e);return e};
+const J=d=>{v.pause();v.currentTime=Math.min(Math.max(0,v.currentTime+d),v.duration-0.001)};
+b('⏯ Пауза',()=>v.paused?v.play():v.pause());b('◀ кадр',()=>J(-F));b('кадр ▶',()=>J(F));
+b('−1 с',()=>J(-1));b('−5 кадров',()=>J(-5*F));b('+5 кадров',()=>J(5*F));b('+1 с',()=>J(1));
+const s=b('0,5×',()=>{v.playbackRate=v.playbackRate===1?0.5:1;s.setAttribute('aria-pressed',v.playbackRate!==1)});
+b('⛶ Во весь экран',()=>(v.requestFullscreen||v.webkitEnterFullscreen).call(v));
+const tm=document.createElement('span');tm.className='t';ctl.appendChild(tm);
+v.addEventListener('timeupdate',()=>tm.textContent=v.currentTime.toFixed(2)+' / '+(v.duration||0).toFixed(2)+' с · кадр '+Math.round(v.currentTime*25));
+document.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();v.paused?v.play():v.pause()}
+ if(e.key==='ArrowRight')J(1);if(e.key==='ArrowLeft')J(-1);if(e.code==='Period')J(5*F);if(e.code==='Comma')J(-5*F)});
+</script></body></html>
